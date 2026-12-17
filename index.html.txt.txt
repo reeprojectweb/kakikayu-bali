@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KakiKayu Bali — Sewa Standing Frame & Easel Kayu Estetik</title>
+    
+    <!-- Google Fonts: Inter, Playfair Display, Vollkorn & Plus Jakarta Sans (Cerebri Sans alternative) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Vollkorn:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        linen: '#F6F3EC',
+                        linenDark: '#EBE5D8',
+                        terracotta: '#9E6240',
+                        terracottaDark: '#7F4D31',
+                        terracottaLight: '#C58967',
+                        espresso: '#262322',
+                        espressoLight: '#4A4543',
+                        sage: '#5E716A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        brand: ['Vollkorn', 'serif'],
+                        cerebri: ['"Cerebri Sans"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F6F3EC;
+            color: #262322;
+        }
+        .product-card {
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px -10px rgba(38, 35, 34, 0.14);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- Top Navigation Bar (Inspired by reference clean white/linen header) -->
+    <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-espresso/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-18 py-3.5 flex items-center justify-between">
+            <!-- Brand Logo & Name -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div id="brand-logo-box" class="w-11 h-11 flex items-center justify-center shrink-0">
+                    <!-- Jika URL logo diisi di variabel LOGO_URL, tag img di bawah akan otomatis tampil -->
+                    <img id="brand-logo-img" src="" alt="Logo KakiKayu Bali" class="hidden w-full h-full object-contain">
+                    <svg id="brand-logo-fallback" class="w-6 h-6 text-espresso group-hover:text-terracotta transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v3"/>
+                        <rect x="6" y="5" width="12" height="10" rx="1"/>
+                        <path d="M4 15h16"/>
+                        <path d="M8 15l-2 7"/>
+                        <path d="M16 15l2 7"/>
+                        <path d="M12 15v6"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-brand font-bold text-xl tracking-tight text-espresso block leading-none">KakiKayu</span>
+                    <span class="font-cerebri text-[10px] uppercase tracking-widest text-terracotta font-semibold mt-0.5 block">BALI • RENON</span>
+                </div>
+            </a>
+
+            <!-- Center Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espressoLight">
+                <a href="#hero" class="text-espresso font-semibold border-b-2 border-terracotta pb-0.5">Beranda</a>
+                <a href="#katalog" class="hover:text-terracotta transition-colors">Katalog & Harga</a>
+                <a href="#alur" class="hover:text-terracotta transition-colors">Alur Booking</a>
+                <a href="#syarat" class="hover:text-terracotta transition-colors">Syarat & Ketentuan</a>
+            </nav>
+
+            <!-- Right Pill CTA -->
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/6281933819585?text=Halo%20KakiKayu%20Bali!%20Saya%20mau%20tanya%20ketersediaan%20sewa%20standing%20frame%20%2F%20easel." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-sm">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>Hubungi Kami</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Architectural Hero Section + Overlapping Quick-Check Bar -->
+    <section id="hero" class="relative">
+        <!-- Full-Width Hero Banner with Rich Warm Espresso & Terracotta Atmosphere -->
+        <div class="relative w-full min-h-[480px] sm:min-h-[540px] flex items-center overflow-hidden bg-espresso">
+            <!-- Warm Wood & Studio Ambient Background Visual (Foto Asli atau Fallback SVG) -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1D1A19] via-[#262322]/90 to-[#4E3222]/75 z-10"></div>
+            <img id="hero-custom-img" src="" alt="Display KakiKayu Bali" class="hidden absolute right-0 top-0 h-full w-full lg:w-3/5 object-cover opacity-55 pointer-events-none">
+            <svg id="hero-fallback-svg" class="absolute right-0 top-0 h-full w-full lg:w-3/5 object-cover opacity-35 pointer-events-none" viewBox="0 0 800 600" fill="none" preserveAspectRatio="xMidYMid slice">
+                <!-- Warm Golden Sun Glow -->
+                <circle cx="560" cy="180" r="240" fill="url(#warmSun)"/>
+                <!-- Stylized Architectural Wooden Easel & Frame Scene -->
+                <g stroke="#F6F3EC" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="520" y1="60" x2="380" y2="560" stroke-width="10"/>
+                    <line x1="520" y1="60" x2="660" y2="560" stroke-width="10"/>
+                    <line x1="520" y1="90" x2="520" y2="530" stroke-width="7" opacity="0.5"/>
+                    <rect x="405" y="135" width="230" height="295" rx="6" fill="#9E6240" fill-opacity="0.22" stroke-width="10"/>
+                    <line x1="350" y1="435" x2="690" y2="435" stroke-width="12"/>
+                </g>
+                <defs>
+                    <radialGradient id="warmSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 180) scale(240)">
+                        <stop stop-color="#D99B72" stop-opacity="0.65"/>
+                        <stop offset="1" stop-color="#9E6240" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+
+            <!-- Hero Content Container -->
+            <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-8 w-full py-14 sm:py-20">
+                <div class="max-w-2xl">
+                    <!-- Top Pill Badge -->
+                    <div class="inline-flex items-center gap-2 bg-linen text-espresso text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        <span>Basecamp Renon, Denpasar Selatan</span>
+                    </div>
+
+                    <!-- Main Display Headline (Two-tone highlight like reference) -->
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-linen leading-[1.15] mb-5">
+                        Sewa <span class="text-terracottaLight">Standing Frame</span> & Easel Kayu Estetik
+                    </h1>
+
+                    <p class="text-linen/85 text-sm sm:text-base leading-relaxed max-w-lg mb-8">
+                        Solusi display kayu solid & fotogenik di Bali untuk <strong class="text-white">Sidang Tugas Akhir (TA), Pameran Karya, Wedding Welcome Sign, hingga Event Display</strong> tanpa perlu membeli baru.
+                    </p>
+
+                    <!-- Hero CTA Pill -->
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="#katalog" class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm px-7 py-3.5 rounded-full transition-all shadow-lg">
+                            <span>Lihat Katalog & Harga</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#alur" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-linen border border-linen/25 font-medium text-sm px-6 py-3.5 rounded-full transition-colors">
+                            <span>Cara Sewa</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog & Harga Section (Interactive 3 Category Tabs) -->
+    <section id="katalog" class="pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Heading -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Katalog & Pricelist Resmi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+                    Pilihan Unit & <span class="text-terracotta">Paket Bundling</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-espressoLight mt-2.5">
+                    Pilih kategori kebutuhan Anda di bawah ini, lalu klik produk untuk langsung cek stok & booking via WhatsApp.
+                </p>
+            </div>
+
+            <!-- 3 Clickable Category Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-8">
+                <button type="button" data-tab="student" class="cat-tab active px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition-all border border-terracotta bg-terracotta text-white shadow-md">
+                    🎓 Student Pass (4 Jam)
+                </button>
+                <button type="button" data-tab="daily" class="cat-tab px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition-all border border-espresso/15 bg-white text-espresso hover:border-terracotta">
+                    ⏱️ Sewa Harian (24 Jam)
+                </button>
+                <button type="button" data-tab="wedding" class="cat-tab px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition-all border border-espresso/15 bg-white text-espresso hover:border-terracotta">
+                    💍 Paket Wedding (3 Hari)
+                </button>
+            </div>
+
+            <!-- Active Category Header Banner -->
+            <div id="active-category-banner" class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-7 border-b-2 border-terracotta/25">
+                <div>
+                    <span id="cat-subtitle" class="text-xs font-bold uppercase tracking-wider text-terracotta">Khusus Mahasiswa • Wajib KTM</span>
+                    <h3 id="cat-title" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-0.5">🎓 Student Pass ~ Khusus Sidang TA (Sesi 4 Jam TA)</h3>
+                </div>
+                <span id="cat-badge" class="inline-block self-start sm:self-end text-xs font-semibold bg-terracotta/15 text-terracottaDark px-3.5 py-1.5 rounded-full">
+                    Pagi 07.30–11.30 | Siang 12.30–16.30 WITA
+                </span>
+            </div>
+
+            <!-- Single Compact Product Grid -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- Alur Booking & Syarat Ketentuan Section -->
+    <section id="alur" class="py-12 sm:py-16 px-4 sm:px-8 bg-linenDark/60 border-t border-espresso/10">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Left Card: Alur Booking -->
+            <div class="bg-white border border-espresso/10 rounded-[2rem] p-7 sm:p-9 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1">5 Langkah Praktis</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-7">Alur Booking KakiKayu Bali</h2>
+
+                <div class="space-y-5">
+                    <div class="flex gap-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">1</div>
+                        <div>
+                            <h4 class="font-bold text-base text-espresso">Cek Ketersediaan Stok</h4>
+                            <p class="text-xs sm:text-sm text-espressoLight mt-0.5 leading-relaxed">Klik paket di katalog atau chat WA <strong>0819-3381-9585</strong> dengan info unit, jumlah, & tanggal acara.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">2</div>
+                        <div>
+                            <h4 class="font-bold text-base text-espresso">Isi Form Pemesanan</h4>
+                            <p class="text-xs sm:text-sm text-espressoLight mt-0.5 leading-relaxed">Lengkapi tautan Form Booking dari admin untuk pencatatan jadwal otomatis di sistem kalender.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">3</div>
+                        <div>
+                            <h4 class="font-bold text-base text-espresso">Transfer DP (Kunci Tanggal)</h4>
+                            <p class="text-xs sm:text-sm text-espressoLight mt-0.5 leading-relaxed">Lakukan pembayaran <strong>DP minimal 50%</strong> untuk mengunci unit pada tanggal pilihan Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">4</div>
+                        <div>
+                            <h4 class="font-bold text-base text-espresso">Ambil Unit & Pelunasan</h4>
+                            <p class="text-xs sm:text-sm text-espressoLight mt-0.5 leading-relaxed">Gratis <em>self-pickup</em> di Renon atau kirim via GoSend/Lalamove, disertai pelunasan & penitipan <strong>1 KTP/KTM asli</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-9 h-9 rounded-full bg-espresso text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">5</div>
+                        <div>
+                            <h4 class="font-bold text-base text-espresso">Pengembalian Unit</h4>
+                            <p class="text-xs sm:text-sm text-espressoLight mt-0.5 leading-relaxed">Kembalikan unit tepat waktu dalam kondisi bersih & utuh; identitas jaminan langsung dikembalikan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Syarat & Ketentuan -->
+            <div id="syarat" class="bg-espresso text-linen rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracottaLight block mb-1">Aturan Bersama</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-7">Syarat & Ketentuan Sewa</h2>
+
+                    <ul class="space-y-4 text-xs sm:text-sm text-linen/90">
+                        <li class="flex items-start gap-3.5">
+                            <i data-lucide="id-card" class="w-5 h-5 text-terracottaLight shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Jaminan Sewa:</strong> Wajib menitipkan 1 kartu identitas fisik asli yang masih berlaku (<strong>KTM / KTP / SIM</strong>) atas nama penyewa.</span>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i data-lucide="calendar-check" class="w-5 h-5 text-terracottaLight shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Sistem Booking:</strong> Wajib DP minimal 50% untuk mengunci jadwal. Pembatalan sepihak menyebabkan DP hangus.</span>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-terracottaLight shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Khusus Student Pass (4 Jam):</strong> Wajib menunjukkan KTM & <em>self-pickup</em> di Renon. Sesi Pagi (07.30–11.30) / Sesi Siang (12.30–16.30 WITA).</span>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i data-lucide="ban" class="w-5 h-5 text-terracottaLight shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Aturan Perawatan Kayu:</strong> Dilarang keras menempelkan lakban, <em>double tape</em> busa, atau paku langsung pada permukaan kayu.</span>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-terracottaLight shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Kerusakan & Kehilangan:</strong> Seluruh unit (easel, frame, & bunga artificial) adalah properti sewa. Kehilangan atau kerusakan permanen <strong class="text-white underline decoration-terracottaLight">wajib diganti dengan unit baru yang sama persis</strong> sesuai spesifikasi yang disewakan.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-linen/85">
+                    <div>
+                        <p class="font-bold text-white text-sm">📍 Basecamp Renon, Denpasar Selatan</p>
+                        <p class="mt-0.5">Operasional: Setiap Hari (07.00 – 21.00 WITA)</p>
+                    </div>
+                    <a href="https://wa.me/6281933819585" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-semibold px-5 py-3 rounded-full transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>0819 - 3381 - 9585</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-linen border-t border-espresso/10 py-8 px-4 sm:px-8 text-xs text-espressoLight">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 font-serif font-bold text-base text-espresso">
+                <span>KakiKayu Bali</span>
+                <span class="text-terracotta">•</span>
+                <span class="font-sans font-normal text-xs text-espressoLight">Sewa Standing Frame & Easel</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://instagram.com/kakikayu.bali" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors font-medium">IG: @kakikayu.bali</a>
+                <span>|</span>
+                <a href="https://tiktok.com/@kakikayu.bali" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors font-medium">TikTok: @kakikayu.bali</a>
+                <span>|</span>
+                <a href="https://wa.me/6281933819585" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors font-medium">WA: 0819-3381-9585</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick-Booking Modal (Opens when clicking any product photo/card) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/65 backdrop-blur-sm">
+        <div class="bg-linen border border-espresso/15 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button id="close-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-espresso/10 hover:bg-espresso/20 flex items-center justify-center text-espresso transition-colors" aria-label="Tutup">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta/15 text-terracottaDark mb-2">Kategori</span>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-espresso leading-snug">Nama Produk</h3>
+            <p id="modal-price" class="text-lg font-bold text-terracotta mt-1 mb-3">Rp 0</p>
+            <p id="modal-desc" class="text-xs text-espressoLight leading-relaxed mb-5 pb-4 border-b border-espresso/10">Deskripsi produk.</p>
+
+            <form id="wa-booking-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Nama Penyewa</label>
+                        <input type="text" id="input-nama" required placeholder="Contoh: Made / Putu" class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">No. WhatsApp Aktif</label>
+                        <input type="tel" id="input-wa" required placeholder="Contoh: 08123456789" class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Tanggal Acara / Sewa</label>
+                        <input type="date" id="input-tanggal" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-espresso mb-1">Jumlah Unit / Paket</label>
+                        <input type="number" id="input-jumlah" min="1" value="1" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                    </div>
+                </div>
+
+                <div id="session-selector-wrapper" class="hidden">
+                    <label class="block text-xs font-semibold text-espresso mb-1">Pilih Sesi Sidang TA (4 Jam)</label>
+                    <select id="input-sesi" class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                        <option value="Sesi Pagi (07.30 - 11.30 WITA)">Sesi Pagi (07.30 - 11.30 WITA)</option>
+                        <option value="Sesi Siang (12.30 - 16.30 WITA)">Sesi Siang (12.30 - 16.30 WITA)</option>
+                    </select>
+                </div>
+
+                <div id="floral-selector-wrapper" class="hidden">
+                    <label class="block text-xs font-semibold text-espresso mb-1">Opsi Tambahan Bunga Artificial</label>
+                    <select id="input-floral" class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                        <option value="Tanpa Tambahan Bunga">Tanpa Tambahan Bunga</option>
+                        <option value="Tambah Bunga White & Sage (+Rp 30.000/rangkaian)">Tambah Bunga White & Sage (+Rp 30.000)</option>
+                        <option value="Tambah Bunga Terracotta & Cream (+Rp 30.000/rangkaian)">Tambah Bunga Terracotta & Cream (+Rp 30.000)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-espresso mb-1">Metode Pengambilan</label>
+                    <select id="input-metode" class="w-full px-3.5 py-2.5 text-sm bg-white border border-espresso/20 rounded-xl focus:outline-none focus:border-terracotta">
+                        <option value="Self-Pickup (Renon, Denpasar Selatan)">Self-Pickup & Drop Off di Renon </option>
+                        <option value="Kirim Kurir Instan (GoSend / Lalamove)">Kirim Kurir Instan (Ongkir ditanggung penyewa)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3.5 px-5 rounded-full shadow-md transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Cek Ready Stok & Booking di WA</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Data & Interactivity -->
+    <script>
+        const WA_NUMBER = '6281933819585';
+        // Tempelkan URL Web App dari Google Apps Script Anda di sini (Cara 1: Auto ke Sheet & Calendar)
+        const APPS_SCRIPT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxnZiieJOJRSgpd2pSl7i-S-SSIjuNkNvztH3woChEbkFfz5Dr19mejK9W8ttIgDn63/exec';
+        // Tempelkan URL gambar logo Anda di sini untuk pemasangan permanen (contoh: 'images/logo-kakikayu.png')
+        const LOGO_URL = 'https://lh3.googleusercontent.com/d/1fFhlN4r7XI3AhMCvh6wFP2QZc48ryyaC';
+        // Tempelkan URL foto utama untuk sisi kanan Hero Beranda di sini (contoh: 'images/hero-easel.jpg')
+        const HERO_IMAGE_URL = 'https://lh3.googleusercontent.com/d/1EtxIxnwGKOVg-sRlOhnGz9hVdRJxM9Pq';
+
+        // Otomatis mengubah link Google Drive agar tidak terblokir saat dibuka dari akun/HP lain
+        function normalizeDriveImageUrl(url) {
+            if (!url) return '';
+            const match = url.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{20,})/);
+            if (match && match[1]) {
+                return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1200`;
+            }
+            return url;
+        }
+
+        function applyCustomImage(imgId, fallbackId, src) {
+            const img = document.getElementById(imgId);
+            const fallback = document.getElementById(fallbackId);
+            const finalSrc = normalizeDriveImageUrl(src);
+            if (!finalSrc || !img || !fallback) return;
+
+            img.src = finalSrc;
+            img.onload = () => {
+                img.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            };
+            img.onerror = () => {
+                img.classList.add('hidden');
+                fallback.classList.remove('hidden');
+            };
+        }
+
+        if (LOGO_URL) applyCustomImage('brand-logo-img', 'brand-logo-fallback', LOGO_URL);
+        if (HERO_IMAGE_URL) applyCustomImage('hero-custom-img', 'hero-fallback-svg', HERO_IMAGE_URL);
+
+        // =========================================================================
+        // PENGATURAN KATALOG, HARGA & FOTO UNIT (EDIT DI BAGIAN INI SAJA)
+        // - Untuk mengganti harga: ubah teks di bagian `price` dan `unitLabel`.
+        // - Untuk mengganti foto asli: isi `imageUrl` dengan nama file (misal: 'foto-easel.jpg')
+        //   atau link gambar (URL). Jika dikosongkan (''), otomatis pakai ilustrasi bawaan.
+        // =========================================================================
+        const catalogItems = [
+            // 1. KATEGORI STUDENT PASS ~ KHUSUS SIDANG TA (4 JAM)
+            {
+                id: 'ta-easel',
+                category: 'student',
+                badge: 'Student Pass • 4 Jam',
+                title: 'Easel Kayu (Only)',
+                price: 'Rp 30.000',
+                unitLabel: '/unit/ sesi (4 jam)',
+                desc: 'Penyangga kayu natural kokoh, muat papan/poster A2 hingga A1.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1AeZMOigpWCKardYC8qCFxYNvq7MlW1oC', // Contoh: 'images/ta-easel.jpg'
+                svgType: 'easel',
+                isStudent: true,
+                minQty: 1
+            },
+            {
+                id: 'ta-frame',
+                category: 'student',
+                badge: 'Student Pass • 4 Jam',
+                title: 'Frame Kayu A2 (Only)',
+                price: 'Rp 15.000',
+                unitLabel: '/unit/ sesi (4 jam)',
+                desc: 'Bingkai kayu (kaca diganti akrilik bening), Bisa diisi poster ukuran A3 hingga A2.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/181P0PMLo8yTOHO27QcIfBs3636yFm19z', // Contoh: 'images/ta-frame.jpg'
+                svgType: 'frame',
+                isStudent: true,
+                minQty: 1
+            },
+            {
+                id: 'ta-cumlaude',
+                category: 'student',
+                badge: 'Paket Hemat TA • 4 Jam',
+                title: 'Paket Bundling TA (1 Set Hemat)',
+                price: 'Rp 55.000',
+                unitLabel: '/paket/ sesi (4 jam)',
+                desc: '1 Easel Kayu + 2 Frame Kayu A2',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1ObYmzJ4ql02lWjG9X6OP5WHMfiJBEwtY', // Contoh: 'images/ta-cumlaude.jpg'
+                svgType: 'set',
+                isStudent: true,
+                minQty: 1
+            },
+
+            // 2. KATEGORI HARIAN (24 JAM)
+            {
+                id: 'daily-easel',
+                category: 'daily',
+                badge: 'Sewa Harian • 24 Jam',
+                title: 'Easel Kayu (Only)',
+                price: 'Rp 60.000',
+                unitLabel: '/unit/ 24 jam',
+                desc: 'Stand tripod kayu estetik tinggi ±160 cm dengan dudukan adjustable',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1AeZMOigpWCKardYC8qCFxYNvq7MlW1oC', // Contoh: 'images/daily-easel.jpg'
+                svgType: 'easel',
+                isStudent: false,
+                minQty: 1
+            },
+            {
+                id: 'daily-frame',
+                category: 'daily',
+                badge: 'Sewa Harian • 24 Jam',
+                title: 'Frame Kayu A2 (Only)',
+                price: 'Rp 35.000',
+                unitLabel: '/unit/ 24 jam',
+                desc: 'Bingkai kayu minimalis ukuran A2 (64 cm x 46 cm), dilengkapi papan belakang & Akrilik Bening.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/181P0PMLo8yTOHO27QcIfBs3636yFm19z', // Contoh: 'images/daily-frame.jpg'
+                svgType: 'frame',
+                isStudent: false,
+                minQty: 1
+            },
+            {
+                id: 'daily-set',
+                category: 'daily',
+                badge: 'Bundling Harian • 24 Jam',
+                title: 'Bundling 1 Set (Easel + Frame)',
+                price: 'Rp 85.000',
+                unitLabel: '/paket/ 24 jam',
+                desc: 'Paket lengkap 1 Easel Kayu + 1 Frame Kayu A2. Hemat Rp 10.000 dari harga satuan.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1bY6q7RVN9g5otc9AFq_pJbqdQHkJscPg', // Contoh: 'images/daily-set.jpg'
+                svgType: 'set',
+                isStudent: false,
+                minQty: 1
+            },
+
+            // 3. KATEGORI PAKET WEDDING (3 HARI / 72 JAM)
+            {
+                id: 'wedding-a',
+                category: 'wedding',
+                badge: 'Best Seller Wedding • 3 Hari',
+                title: 'Paket Wedding Set',
+                price: 'Rp 225.000',
+                unitLabel: '/paket/ 3 hari (72 jam)',
+                desc: '1 Tripod Easel + 1 Frame Kayu A2',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1bY6q7RVN9g5otc9AFq_pJbqdQHkJscPg', // Contoh: 'images/wedding-a.jpg'
+                svgType: 'weddingFloral',
+                isStudent: false,
+                hasIncludedFloral: true,
+                minQty: 1
+            },
+            {
+                id: 'wedding-b',
+                category: 'wedding',
+                badge: 'Paket Wedding • 3 Hari',
+                title: 'Paket Duo Stand',
+                price: 'Rp 275.000',
+                unitLabel: '/paket/ 3 hari (72 jam)',
+                desc: '2 Unit Easel Kayu (tanpa frame). Pas untuk memajang papan Welcome Sign & bingkai foto prewedding pribadi Anda.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/13qHqf8ll_siWEa4da32QeBh6ELgoopbW', // Contoh: 'images/wedding-b.jpg'
+                svgType: 'duoEasel',
+                isStudent: false,
+                allowAddOnFloral: true,
+                minQty: 1
+            },
+            {
+                id: 'wedding-c',
+                category: 'wedding',
+                badge: 'Paket Wedding • 3 Hari',
+                title: 'Paket Multi Stand (Min. sewa 3 Easel)',
+                price: 'Rp 135.000',
+                unitLabel: '/unit/3 hari',
+                desc: 'Harga grosir khusus penyewaan minimal 3 unit Easel Kayu untuk lorong galeri foto pernikahan atau resepsi.',
+                imageUrl: 'https://lh3.googleusercontent.com/d/1sZsAxWQy2lc3zdxWpTN-D7cccZ23zT2H', // Contoh: 'images/wedding-c.jpg'
+                svgType: 'galleryEasel',
+                isStudent: false,
+                allowAddOnFloral: true,
+                minQty: 3
+            }
+        ];
+
+        function getProductMedia(item) {
+            const innerSvg = getSvgArtwork(item.svgType);
+            const finalImgUrl = normalizeDriveImageUrl(item.imageUrl);
+            if (finalImgUrl && finalImgUrl.trim() !== '') {
+                return `
+                    <div class="relative w-full h-56 bg-[#EDE6D8] flex items-center justify-center overflow-hidden rounded-2xl border border-espresso/10">
+                        <img src="${finalImgUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center bg-gradient-to-b from-[#EDE6D8] to-[#E2D8C5]">
+                            ${innerSvg}
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="relative w-full h-56 bg-gradient-to-b from-[#EDE6D8] to-[#E2D8C5] flex items-center justify-center overflow-hidden rounded-2xl border border-espresso/10">
+                    ${innerSvg}
+                </div>
+            `;
+        }
+
+        function getSvgArtwork(type) {
+            if (type === 'easel') {
+                return `
+                    <svg class="w-36 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="60" y1="12" x2="28" y2="128" />
+                        <line x1="60" y1="12" x2="92" y2="128" />
+                        <line x1="60" y1="22" x2="60" y2="120" stroke-width="3.5" opacity="0.65"/>
+                        <line x1="22" y1="92" x2="98" y2="92" stroke-width="5" />
+                        <line x1="40" y1="52" x2="80" y2="52" stroke-width="3.5" />
+                    </svg>
+                `;
+            }
+            if (type === 'frame') {
+                return `
+                    <svg class="w-36 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 120 140" fill="none" stroke="currentColor">
+                        <rect x="26" y="18" width="68" height="98" rx="2" fill="#F6F3EC" stroke-width="6"/>
+                        <rect x="33" y="25" width="54" height="84" stroke-width="1.5" opacity="0.4"/>
+                        <text x="60" y="70" text-anchor="middle" fill="#9E6240" font-size="11" font-family="sans-serif" font-weight="600" stroke="none">FRAME A2</text>
+                        <text x="60" y="84" text-anchor="middle" fill="#4A4543" font-size="8" font-family="sans-serif" stroke="none">42 × 59,4 cm</text>
+                    </svg>
+                `;
+            }
+            if (type === 'set') {
+                return `
+                    <svg class="w-40 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="70" y1="10" x2="36" y2="130" stroke-width="4"/>
+                        <line x1="70" y1="10" x2="104" y2="130" stroke-width="4"/>
+                        <line x1="70" y1="20" x2="70" y2="122" stroke-width="3" opacity="0.6"/>
+                        <rect x="42" y="28" width="56" height="74" rx="2" fill="#F6F3EC" stroke-width="4.5"/>
+                        <line x1="30" y1="103" x2="110" y2="103" stroke-width="5"/>
+                    </svg>
+                `;
+            }
+            if (type === 'weddingFloral') {
+                return `
+                    <svg class="w-40 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="70" y1="10" x2="36" y2="130" stroke-width="4"/>
+                        <line x1="70" y1="10" x2="104" y2="130" stroke-width="4"/>
+                        <rect x="42" y="28" width="56" height="74" rx="2" fill="#F6F3EC" stroke-width="4.5"/>
+                        <line x1="30" y1="103" x2="110" y2="103" stroke-width="5"/>
+                        <text x="70" y="64" text-anchor="middle" fill="#9E6240" font-size="9" font-family="serif" font-style="italic" stroke="none">Welcome</text>
+                        <text x="70" y="75" text-anchor="middle" fill="#4A4543" font-size="6.5" font-family="sans-serif" stroke="none">OUR WEDDING</text>
+                        <circle cx="44" cy="30" r="6" fill="#FFFFFF" stroke="#9E6240" stroke-width="1.5"/>
+                        <circle cx="52" cy="26" r="4.5" fill="#9E6240" stroke="none"/>
+                        <circle cx="40" cy="38" r="4.5" fill="#5E716A" stroke="none"/>
+                        <circle cx="96" cy="100" r="6" fill="#FFFFFF" stroke="#9E6240" stroke-width="1.5"/>
+                        <circle cx="88" cy="102" r="4.5" fill="#9E6240" stroke="none"/>
+                        <circle cx="100" cy="92" r="4.5" fill="#5E716A" stroke="none"/>
+                    </svg>
+                `;
+            }
+            if (type === 'duoEasel') {
+                return `
+                    <svg class="w-44 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 160 140" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+                        <line x1="50" y1="18" x2="26" y2="124"/>
+                        <line x1="50" y1="18" x2="74" y2="124"/>
+                        <line x1="20" y1="92" x2="80" y2="92" stroke-width="4.5"/>
+                        <line x1="34" y1="54" x2="66" y2="54"/>
+                        <line x1="110" y1="18" x2="86" y2="124"/>
+                        <line x1="110" y1="18" x2="134" y2="124"/>
+                        <line x1="80" y1="92" x2="140" y2="92" stroke-width="4.5"/>
+                        <line x1="94" y1="54" x2="126" y2="54"/>
+                    </svg>
+                `;
+            }
+            if (type === 'galleryEasel') {
+                return `
+                    <svg class="w-48 h-40 text-terracottaDark group-hover:scale-105 transition-transform duration-300" viewBox="0 0 180 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <line x1="38" y1="24" x2="20" y2="120"/>
+                        <line x1="38" y1="24" x2="56" y2="120"/>
+                        <line x1="16" y1="90" x2="60" y2="90" stroke-width="4"/>
+                        <line x1="90" y1="18" x2="70" y2="124"/>
+                        <line x1="90" y1="18" x2="110" y2="124"/>
+                        <line x1="65" y1="92" x2="115" y2="92" stroke-width="4.5"/>
+                        <line x1="142" y1="24" x2="124" y2="120"/>
+                        <line x1="142" y1="24" x2="160" y2="120"/>
+                        <line x1="120" y1="90" x2="164" y2="90" stroke-width="4"/>
+                    </svg>
+                `;
+            }
+        }
+
+        let selectedItem = null;
+
+        // Card structure matching reference layout: Padded image frame, large title, specs row, and full pill CTA
+        function createProductCard(item) {
+            const card = document.createElement('div');
+            card.className = 'product-card group bg-white border border-espresso/10 rounded-[1.75rem] p-4 cursor-pointer flex flex-col justify-between shadow-sm';
+            card.onclick = () => openBookingModal(item);
+
+            card.innerHTML = `
+                <div>
+                    ${getProductMedia(item)}
+                    <div class="pt-5 px-2">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <h4 class="font-serif font-bold text-xl sm:text-2xl text-espresso group-hover:text-terracotta transition-colors leading-snug">
+                            ${item.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-espressoLight mt-2 leading-relaxed">
+                            ${item.desc}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="px-2 pt-4 mt-4 border-t border-espresso/10">
+                    <div class="flex items-baseline justify-between mb-4">
+                        <span class="font-bold text-2xl text-espresso">${item.price}</span>
+                        <span class="text-xs font-medium text-espressoLight">${item.unitLabel}</span>
+                    </div>
+                    <button type="button" class="w-full inline-flex items-center justify-center gap-2 bg-terracotta group-hover:bg-terracottaDark text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-full transition-colors">
+                        <span>Cek Stok & Booking</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderAllSections() {
+            const categoryMeta = {
+                student: {
+                    subtitle: 'Khusus Mahasiswa • Wajib KTM',
+                    title: '🎓 Student Pass (Sesi 4 Jam TA)',
+                    badge: 'Pagi 07.30–11.30 | Siang 12.30–16.30 WITA'
+                },
+                daily: {
+                    subtitle: 'Pameran, Seminar & Event Display',
+                    title: '⏱️ Sewa Harian (24 Jam)',
+                    badge: 'Durasi Penuh 24 Jam'
+                },
+                wedding: {
+                    subtitle: 'Fleksibel Loading H-1 s/d Unloading H+1',
+                    title: '💍 Paket Wedding (3 Hari / 72 Jam)',
+                    badge: 'Tersedia Opsi Bunga Artificial'
+                }
+            };
+
+            const grid = document.getElementById('catalog-grid');
+            const tabs = document.querySelectorAll('.cat-tab');
+
+            function switchCategory(catKey) {
+                const meta = categoryMeta[catKey];
+                if (!meta || !grid) return;
+
+                document.getElementById('cat-subtitle').textContent = meta.subtitle;
+                document.getElementById('cat-title').textContent = meta.title;
+                document.getElementById('cat-badge').textContent = meta.badge;
+
+                tabs.forEach(tab => {
+                    const isActive = tab.dataset.tab === catKey;
+                    tab.className = isActive
+                        ? 'cat-tab active px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition-all border border-terracotta bg-terracotta text-white shadow-md'
+                        : 'cat-tab px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition-all border border-espresso/15 bg-white text-espresso hover:border-terracotta';
+                });
+
+                grid.innerHTML = '';
+                catalogItems
+                    .filter(item => item.category === catKey)
+                    .forEach(item => grid.appendChild(createProductCard(item)));
+
+                lucide.createIcons();
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => switchCategory(tab.dataset.tab));
+            });
+
+            switchCategory('student');
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('booking-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const bookingForm = document.getElementById('wa-booking-form');
+
+        function openBookingModal(item) {
+            selectedItem = item;
+            document.getElementById('modal-badge').textContent = item.badge;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-price').textContent = `${item.price} ${item.unitLabel}`;
+            document.getElementById('modal-desc').textContent = item.desc;
+
+            const qtyInput = document.getElementById('input-jumlah');
+            qtyInput.min = item.minQty || 1;
+            qtyInput.value = item.minQty || 1;
+
+            const sessionWrapper = document.getElementById('session-selector-wrapper');
+            if (item.isStudent) {
+                sessionWrapper.classList.remove('hidden');
+            } else {
+                sessionWrapper.classList.add('hidden');
+            }
+
+            const floralWrapper = document.getElementById('floral-selector-wrapper');
+            if (item.allowAddOnFloral) {
+                floralWrapper.classList.remove('hidden');
+            } else {
+                floralWrapper.classList.add('hidden');
+            }
+
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('input-tanggal').value = tomorrow.toISOString().split('T')[0];
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeBookingModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeBookingModal();
+        });
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!selectedItem) return;
+
+            const nama = document.getElementById('input-nama').value.trim();
+            const waPenyewa = document.getElementById('input-wa').value.trim();
+            const tanggalRaw = document.getElementById('input-tanggal').value;
+            const jumlah = document.getElementById('input-jumlah').value;
+            const metode = document.getElementById('input-metode').value;
+
+            const [year, month, day] = tanggalRaw.split('-');
+            const tanggalFormatted = `${day}/${month}/${year}`;
+
+            let extraDetail = '';
+            let durasiLabel = selectedItem.badge;
+            if (selectedItem.isStudent) {
+                const sesi = document.getElementById('input-sesi').value;
+                extraDetail += `\n• *Pilihan Sesi:* ${sesi}`;
+                durasiLabel = sesi;
+            }
+            if (selectedItem.allowAddOnFloral) {
+                const floral = document.getElementById('input-floral').value;
+                extraDetail += `\n• *Opsi Bunga:* ${floral}`;
+            }
+
+            // Kirim data ke Google Sheet & Google Calendar secara otomatis di latar belakang (jika URL sudah dipasang)
+            if (APPS_SCRIPT_WEBAPP_URL && APPS_SCRIPT_WEBAPP_URL.trim() !== '') {
+                const payload = {
+                    nama: nama,
+                    wa: waPenyewa,
+                    acara: selectedItem.category === 'student' ? 'Sidang TA' : (selectedItem.category === 'wedding' ? 'Wedding / Pawiwahan' : 'Event / Pameran'),
+                    unit: `${selectedItem.title} (${jumlah}x)`,
+                    durasi: durasiLabel,
+                    tanggalRaw: tanggalRaw,
+                    category: selectedItem.category,
+                    sesi: selectedItem.isStudent ? document.getElementById('input-sesi').value : '',
+                    metode: metode
+                };
+
+                fetch(APPS_SCRIPT_WEBAPP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            }
+
+            const message = `Halo *KakiKayu Bali*! 👋\nSaya mau cek ketersediaan stok sekaligus booking:\n\n` +
+                            `• *Nama:* ${nama}\n` +
+                            `• *No. WA:* ${waPenyewa}\n` +
+                            `• *Unit / Paket:* ${selectedItem.title} (${selectedItem.price} ${selectedItem.unitLabel})\n` +
+                            `• *Jumlah:* ${jumlah} unit/paket\n` +
+                            `• *Tanggal Acara:* ${tanggalFormatted}${extraDetail}\n` +
+                            `• *Pengambilan:* ${metode}\n\n` +
+                            `Apakah unitnya *READY* untuk tanggal tersebut Kak? 🙏`;
+
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener');
+            closeBookingModal();
+        });
+
+        renderAllSections();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
