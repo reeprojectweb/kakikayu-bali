@@ -388,9 +388,9 @@
         // Tempelkan URL Web App dari Google Apps Script Anda di sini (Cara 1: Auto ke Sheet & Calendar)
         const APPS_SCRIPT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxnZiieJOJRSgpd2pSl7i-S-SSIjuNkNvztH3woChEbkFfz5Dr19mejK9W8ttIgDn63/exec';
         // Tempelkan URL gambar logo Anda di sini untuk pemasangan permanen (contoh: 'images/logo-kakikayu.png')
-        const LOGO_URL = 'https://lh3.googleusercontent.com/d/1fFhlN4r7XI3AhMCvh6wFP2QZc48ryyaC';
+        const LOGO_URL = 'logo.png';
         // Tempelkan URL foto utama untuk sisi kanan Hero Beranda di sini (contoh: 'images/hero-easel.jpg')
-        const HERO_IMAGE_URL = 'https://lh3.googleusercontent.com/d/1EtxIxnwGKOVg-sRlOhnGz9hVdRJxM9Pq';
+        const HERO_IMAGE_URL = 'hero.jpg';
 
         // Otomatis mengubah link Google Drive agar tidak terblokir saat dibuka dari akun/HP lain
         function normalizeDriveImageUrl(url) {
@@ -438,7 +438,7 @@
                 price: 'Rp 30.000',
                 unitLabel: '/unit/ sesi (4 jam)',
                 desc: 'Penyangga kayu natural kokoh, muat papan/poster A2 hingga A1.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1AeZMOigpWCKardYC8qCFxYNvq7MlW1oC', // Contoh: 'images/ta-easel.jpg'
+                imageUrl: 'Easel.jpg', // Contoh: 'images/ta-easel.jpg'
                 svgType: 'easel',
                 isStudent: true,
                 minQty: 1
@@ -451,7 +451,7 @@
                 price: 'Rp 15.000',
                 unitLabel: '/unit/ sesi (4 jam)',
                 desc: 'Bingkai kayu (kaca diganti akrilik bening), Bisa diisi poster ukuran A3 hingga A2.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/181P0PMLo8yTOHO27QcIfBs3636yFm19z', // Contoh: 'images/ta-frame.jpg'
+                imageUrl: 'frame.jpg', // Contoh: 'images/ta-frame.jpg'
                 svgType: 'frame',
                 isStudent: true,
                 minQty: 1
@@ -464,7 +464,7 @@
                 price: 'Rp 55.000',
                 unitLabel: '/paket/ sesi (4 jam)',
                 desc: '1 Easel Kayu + 2 Frame Kayu A2',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1ObYmzJ4ql02lWjG9X6OP5WHMfiJBEwtY', // Contoh: 'images/ta-cumlaude.jpg'
+                imageUrl: 'bundling_TA.jpg', // Contoh: 'images/ta-cumlaude.jpg'
                 svgType: 'set',
                 isStudent: true,
                 minQty: 1
@@ -479,7 +479,7 @@
                 price: 'Rp 60.000',
                 unitLabel: '/unit/ 24 jam',
                 desc: 'Stand tripod kayu estetik tinggi ±160 cm dengan dudukan adjustable',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1AeZMOigpWCKardYC8qCFxYNvq7MlW1oC', // Contoh: 'images/daily-easel.jpg'
+                imageUrl: 'Easel.jpg', // Contoh: 'images/daily-easel.jpg'
                 svgType: 'easel',
                 isStudent: false,
                 minQty: 1
@@ -492,7 +492,7 @@
                 price: 'Rp 35.000',
                 unitLabel: '/unit/ 24 jam',
                 desc: 'Bingkai kayu minimalis ukuran A2 (64 cm x 46 cm), dilengkapi papan belakang & Akrilik Bening.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/181P0PMLo8yTOHO27QcIfBs3636yFm19z', // Contoh: 'images/daily-frame.jpg'
+                imageUrl: 'frame.jpg', // Contoh: 'images/daily-frame.jpg'
                 svgType: 'frame',
                 isStudent: false,
                 minQty: 1
@@ -505,7 +505,7 @@
                 price: 'Rp 85.000',
                 unitLabel: '/paket/ 24 jam',
                 desc: 'Paket lengkap 1 Easel Kayu + 1 Frame Kayu A2. Hemat Rp 10.000 dari harga satuan.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1bY6q7RVN9g5otc9AFq_pJbqdQHkJscPg', // Contoh: 'images/daily-set.jpg'
+                imageUrl: 'weddingset.jpg', // Contoh: 'images/daily-set.jpg'
                 svgType: 'set',
                 isStudent: false,
                 minQty: 1
@@ -520,7 +520,7 @@
                 price: 'Rp 225.000',
                 unitLabel: '/paket/ 3 hari (72 jam)',
                 desc: '1 Tripod Easel + 1 Frame Kayu A2',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1bY6q7RVN9g5otc9AFq_pJbqdQHkJscPg', // Contoh: 'images/wedding-a.jpg'
+                imageUrl: 'weddingset.jpg', // Contoh: 'images/wedding-a.jpg'
                 svgType: 'weddingFloral',
                 isStudent: false,
                 hasIncludedFloral: true,
@@ -534,7 +534,7 @@
                 price: 'Rp 275.000',
                 unitLabel: '/paket/ 3 hari (72 jam)',
                 desc: '2 Unit Easel Kayu (tanpa frame). Pas untuk memajang papan Welcome Sign & bingkai foto prewedding pribadi Anda.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/13qHqf8ll_siWEa4da32QeBh6ELgoopbW', // Contoh: 'images/wedding-b.jpg'
+                imageUrl: 'duostand.jpg', // Contoh: 'images/wedding-b.jpg'
                 svgType: 'duoEasel',
                 isStudent: false,
                 allowAddOnFloral: true,
@@ -548,7 +548,7 @@
                 price: 'Rp 135.000',
                 unitLabel: '/unit/3 hari',
                 desc: 'Harga grosir khusus penyewaan minimal 3 unit Easel Kayu untuk lorong galeri foto pernikahan atau resepsi.',
-                imageUrl: 'https://lh3.googleusercontent.com/d/1sZsAxWQy2lc3zdxWpTN-D7cccZ23zT2H', // Contoh: 'images/wedding-c.jpg'
+                imageUrl: 'multistand.jpg', // Contoh: 'images/wedding-c.jpg'
                 svgType: 'galleryEasel',
                 isStudent: false,
                 allowAddOnFloral: true,
